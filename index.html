@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>AI/ML Pathway — Learning Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">AI</div><div><strong>AI/ML Pathway</strong><small>Beginner to Advanced</small></div></div>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-view="syllabus">▤ <span>Complete syllabus</span></button>
+      <button class="nav-link" data-view="daily">⌘ <span>Daily practice</span></button>
+      <button class="nav-link" data-view="planner">◷ <span>Study planner</span></button>
+      <button class="nav-link" data-view="analytics">▥ <span>Analytics & reports</span></button>
+      <button class="nav-link" data-view="projects">◇ <span>Projects & portfolio</span></button>
+      <button class="nav-link" data-view="resources">↗ <span>Learning resources</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="status-dot"></span> Your progress is saved on this device</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR PERSONAL LEARNING PLAN</p><h1 id="page-title">Dashboard</h1></div>
+      <button class="reset-btn" id="reset-progress" title="Clear saved progress">Reset progress</button>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill">YOUR ROADMAP STARTS HERE</span>
+          <h2>Build your AI/ML skills,<br><em>one day at a time.</em></h2>
+          <p>A practical path from Python foundations to machine learning, deep learning, Generative AI, and deployment.</p>
+          <button class="primary-btn" data-go="syllabus">Explore the syllabus <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="core">AI<span>✦</span></div><div class="node node-one">Py</div><div class="node node-two">ML</div><div class="node node-three">✳</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><div><p>Topics completed</p><strong id="stat-completed">0</strong><small id="stat-topic-total">of 0 topics</small></div></article>
+        <article class="stat-card"><span class="stat-icon green">↗</span><div><p>Overall progress</p><strong id="stat-percent">0%</strong><div class="mini-track"><span id="stat-bar"></span></div></div></article>
+        <article class="stat-card"><span class="stat-icon orange">⌘</span><div><p>Practice tasks done</p><strong id="stat-practice">0</strong><small>coding and quiz tasks</small></div></article>
+        <article class="stat-card"><span class="stat-icon blue">◇</span><div><p>Portfolio projects</p><strong id="stat-projects">0</strong><small>marked as completed</small></div></article>
+        <article class="stat-card"><span class="stat-icon teal">◷</span><div><p>Study time logged</p><strong id="stat-study-time">0m</strong><small>from saved focus sessions</small></div></article>
+        <article class="stat-card"><span class="stat-icon rose">♨</span><div><p>Current streak</p><strong id="stat-streak">0 days</strong><small>keep your momentum going</small></div></article>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">LEARNING JOURNEY</p><h2>Your roadmap</h2></div><button class="text-btn" data-go="syllabus">View all topics →</button></div>
+      <div class="phase-grid" id="dashboard-phases"></div>
+      <div class="panel recommendation-panel" id="dashboard-recommendation"></div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">TODAY'S FOCUS</p><h3>Make steady progress</h3></div><span class="panel-symbol">✦</span></div>
+          <p class="muted">Start with one topic, write code yourself, then test what you learned.</p>
+          <div class="today-actions"><button class="primary-btn" data-go="daily">Open daily practice →</button><span class="muted small">Aim for 45–90 minutes</span></div>
+        </article>
+        <article class="panel quote-panel"><span class="quote-mark">“</span><h3>Consistency beats cramming.</h3><p>Learn the concept, implement it, explain it, and save your work to GitHub.</p></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-syllabus">
+      <div class="intro-row"><div><p class="eyebrow">THE FULL LEARNING PATH</p><h2>Complete AI/ML syllabus</h2><p class="muted">Work through the stages in order. Mark a topic complete when you can explain it and practise it independently.</p></div><div class="completion-chip"><strong id="syllabus-percent">0%</strong><span>completed</span></div></div>
+      <div class="toolbar"><input id="topic-search" type="search" placeholder="Search topics, e.g. pandas, neural networks…" aria-label="Search topics"><select id="level-filter" aria-label="Filter by level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></div>
+      <div id="syllabus-list" class="syllabus-list"></div>
+    </section>
+
+    <section class="view" id="view-daily">
+      <div class="intro-row"><div><p class="eyebrow">LEARN BY DOING</p><h2>Daily coding & quizzes</h2><p class="muted">Follow a 30-day Python sequence aligned with W3Schools. Complete exactly three programs each day, in order, and write the solutions yourself. Day 1 covers Python basics and variables; Day 2 covers data types and casting; Day 3 covers strings; Day 4 covers Booleans and operators.</p></div></div>
+      <div class="daily-layout">
+        <div class="panel daily-program-panel">
+          <div class="panel-heading"><div><p class="eyebrow">W3SCHOOLS-ALIGNED PYTHON PLAN</p><h3>Daily 3-program practice</h3></div><span class="panel-symbol">⌘</span></div>
+          <p class="muted small">Study the matching W3Schools lesson, then solve exactly three programs for the selected day. Each program has steps, not a copied solution.</p>
+          <div class="daily-day-controls"><button class="secondary-btn" id="previous-program-day" type="button">← Previous day</button><label for="program-day-select">Choose day<select id="program-day-select" aria-label="Choose Python practice day"></select></label><button class="secondary-btn" id="next-program-day" type="button">Next day →</button></div>
+          <div id="program-day-overview" class="program-day-overview"></div>
+          <div id="coding-tasks" class="task-list"></div>
+        </div>
+        <div class="panel quiz-panel">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK KNOWLEDGE CHECK</p><h3>Python foundations quiz</h3></div><span class="panel-symbol">?</span></div>
+          <div id="quiz-area"></div>
+        </div>
+      </div>
+      <div class="panel study-routine"><h3>A simple daily routine</h3><div class="routine-grid"><div><span>01</span><strong>Learn</strong><p>Read or watch one focused lesson.</p></div><div><span>02</span><strong>Code</strong><p>Write small examples without copying.</p></div><div><span>03</span><strong>Review</strong><p>Fix errors and explain the result.</p></div><div><span>04</span><strong>Save</strong><p>Record notes and push work to GitHub.</p></div></div></div>
+    </section>
+
+    <section class="view" id="view-planner">
+      <div class="intro-row"><div><p class="eyebrow">A PLAN THAT FITS YOUR ROUTINE</p><h2>Personalized study planner</h2><p class="muted">Choose your goal and available time. The rule-based planner uses your saved progress to suggest what to study next.</p></div></div>
+      <div class="planner-layout">
+        <article class="panel planner-settings">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR LEARNING PROFILE</p><h3>Set your preferences</h3></div><span class="panel-symbol">✦</span></div>
+          <form id="profile-form" class="profile-form">
+            <label>Current level<select id="profile-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+            <label>Career goal<select id="profile-goal"><option value="AI/ML Engineer">AI/ML Engineer</option><option value="Data Scientist">Data Scientist</option><option value="Generative AI Developer">Generative AI Developer</option><option value="ML Engineer">ML Engineer</option><option value="Full-Stack Developer">Full-Stack Developer</option></select></label>
+            <label>Study time per day<select id="profile-hours"><option value="0.5">30 minutes</option><option value="1">1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option><option value="3">3 hours</option></select></label>
+            <label>Days per week<select id="profile-days"><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></label>
+            <button class="primary-btn" type="submit">Generate my weekly plan →</button>
+          </form>
+          <p class="form-note">Your preferences and progress stay in this browser. This planner does not use an external AI API.</p>
+        </article>
+        <article class="panel timer-panel">
+          <div class="panel-heading"><div><p class="eyebrow">FOCUS MODE</p><h3>Study timer</h3></div><span class="panel-symbol">◷</span></div>
+          <p class="muted small">Start a focus session. Save it when you finish to add time to your study history.</p>
+          <label class="timer-duration">Session length<select id="timer-duration"><option value="1500">25 minutes</option><option value="2700">45 minutes</option><option value="3600">60 minutes</option></select></label>
+          <div class="timer-ring"><div><strong id="timer-display">25:00</strong><span>FOCUS TIME</span></div></div>
+          <div class="timer-controls"><button class="primary-btn" id="timer-start">Start</button><button class="secondary-btn" id="timer-pause" disabled>Pause</button><button class="secondary-btn" id="timer-reset">Reset</button></div>
+          <button class="save-session-btn" id="timer-save" disabled>Save completed session</button>
+          <p id="timer-status" class="timer-status" aria-live="polite">Ready when you are.</p>
+        </article>
+      </div>
+      <div class="section-heading planner-heading"><div><p class="eyebrow">YOUR NEXT SEVEN DAYS</p><h2>This week's plan</h2></div><span class="muted small" id="plan-summary">Generate a plan to get started.</span></div>
+      <div id="weekly-plan" class="weekly-plan"></div>
+      <div class="panel recommendation-panel" id="planner-recommendation"></div>
+    </section>
+
+    <section class="view" id="view-analytics">
+      <div class="intro-row"><div><p class="eyebrow">MEASURE YOUR LEARNING</p><h2>Analytics & progress reports</h2><p class="muted">Review your study activity, quiz results, and stage completion. Export your data for a portfolio or project report.</p></div></div>
+      <div class="analytics-stats" id="analytics-stats"></div>
+      <div class="analytics-grid">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CONSISTENCY</p><h3>Study time — last 7 days</h3></div></div><div id="study-chart" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CURRICULUM</p><h3>Progress by stage</h3></div></div><div id="stage-chart" class="stage-chart"></div></article>
+      </div>
+      <div class="analytics-grid analytics-bottom">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ASSESSMENT</p><h3>Quiz history</h3></div></div><div id="quiz-history" class="quiz-history"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">NEXT BEST STEP</p><h3>Personalized recommendation</h3></div></div><div id="analytics-recommendation"></div></article>
+      </div>
+      <article class="panel export-panel"><div><p class="eyebrow">YOUR DATA</p><h3>Export your learning report</h3><p class="muted small">Download a backup or a spreadsheet-friendly summary. Exported files include only data saved in this browser.</p></div><div class="export-actions"><button class="primary-btn" id="export-json">Export full backup (.json)</button><button class="secondary-btn" id="export-csv">Export summary (.csv)</button><label class="secondary-btn import-btn">Import backup (.json)<input type="file" id="import-json" accept="application/json,.json" hidden></label></div></article>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="intro-row"><div><p class="eyebrow">SHOW WHAT YOU CAN BUILD</p><h2>Projects & GitHub portfolio</h2><p class="muted">Complete projects in stages. Include a clear README, sample output, and what you learned.</p></div></div>
+      <div class="toolbar"><input id="project-search" type="search" placeholder="Search projects…" aria-label="Search projects"><select id="project-level" aria-label="Filter projects"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></div>
+      <div id="projects-grid" class="projects-grid"></div>
+      <div class="panel portfolio-tip"><h3>GitHub project checklist</h3><div class="check-grid"><label><input type="checkbox"> Clear project name and description</label><label><input type="checkbox"> README with setup instructions</label><label><input type="checkbox"> Requirements or environment file</label><label><input type="checkbox"> Example output or screenshots</label><label><input type="checkbox"> Explain dataset source and license</label><label><input type="checkbox"> Never commit passwords or API keys</label></div></div>
+    </section>
+
+    <section class="view" id="view-resources">
+      <div class="intro-row"><div><p class="eyebrow">TRUSTED STARTING POINTS</p><h2>Learning resources</h2><p class="muted">Use official documentation for reference, and practise alongside your course. Some platforms have optional paid content.</p></div></div>
+      <div id="resources-grid" class="resources-grid"></div>
+      <div class="notice"><strong>How to use your resources</strong><p>Choose one main course, use documentation when a topic is unclear, and spend at least as much time coding as watching lessons. Do not try to finish every course at once.</p></div>
+    </section>
+
+    <footer><span>AI/ML Pathway</span><span>Personalized learning · Your progress stays on this device</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
